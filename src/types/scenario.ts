@@ -1,60 +1,70 @@
-// src/types/scenario.ts
+export type ChapterId = 'messages' | 'phone' | 'shopping' | 'people';
 
-export interface BaseScenario {
+export type RuleId = 'stop' | 'code' | 'callback' | 'link' | 'pay' | 'ask';
+
+export type Channel = 'sms' | 'whatsapp' | 'email' | 'web' | 'social' | 'call';
+
+export interface MessagePart {
+  text: string;
+  /** Set when this part is a warning sign: a short explanation of why. */
+  flag?: string;
+}
+
+export interface Message {
+  channel: Channel;
+  sender: string;
+  /** Set when the sender itself is a warning sign. */
+  senderFlag?: string;
+  parts: MessagePart[];
+}
+
+interface BaseScenario {
   id: string;
-  type: 'hotspot' | 'multipleChoice';
   title: string;
-  description: string;
+  /** The golden rule this scenario teaches. */
+  rule: RuleId;
+  /** One thing to remember, shown after answering. */
+  tip: string;
+}
+
+/** Tap the part of the message that gives the scam away. */
+export interface SpotScenario extends BaseScenario {
+  type: 'spot';
   task: string;
-  points: number;
-  icon: string;
-  summaryTip: string;
+  message: Message;
+  missed: string;
 }
 
-export interface HotspotRegion {
-  x: number;       // 0–1, fraction of container width from physical left edge
-  y: number;       // 0–1, fraction of container height from physical top edge
-  width: number;   // 0–1 fraction
-  height: number;  // 0–1 fraction
+/** Decide whether a message is a scam or genuine. */
+export interface VerdictScenario extends BaseScenario {
+  type: 'verdict';
+  /** What the player knows before the message arrives. */
+  context?: string;
+  message: Message;
+  isScam: boolean;
+  explanation: string;
 }
 
-export interface Hotspot {
-  id: string;
-  label: string;
-  region: HotspotRegion;
-  isCorrect: boolean;
-  feedback: string;
-}
-
-export interface HotspotScenario extends BaseScenario {
-  type: 'hotspot';
-  imageAsset: string;       // Path to PNG mockup (Phase 2); empty string uses styled View
-  imageAltText: string;     // accessibilityLabel for screen readers
-  hotspots: Hotspot[];
-  missedFeedback: string;
-}
-
-export interface MultipleChoiceOption {
-  id: string;
+export interface ChoiceOption {
   text: string;
   isCorrect: boolean;
   feedback: string;
 }
 
-export interface MultipleChoiceScenario extends BaseScenario {
-  type: 'multipleChoice';
-  options: MultipleChoiceOption[];
+/** Choose the safest reaction to a situation. */
+export interface ChoiceScenario extends BaseScenario {
+  type: 'choice';
+  situation: string;
+  task: string;
+  options: ChoiceOption[];
 }
 
-export type Scenario = HotspotScenario | MultipleChoiceScenario;
+export type Scenario = SpotScenario | VerdictScenario | ChoiceScenario;
 
-export interface Level {
-  levelId: number;
-  scenario: Scenario;
-  isCompleted: boolean;
-}
+/** Best result so far. first = right on the first try. */
+export type Outcome = 'first' | 'second' | 'missed';
 
-export interface AnswerResult {
+export interface Answer {
   isCorrect: boolean;
-  feedbackText: string;
+  feedback: string;
 }

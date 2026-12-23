@@ -1,43 +1,71 @@
-# Cyber_Ed — Scam-Awareness Game for Seniors
+<div align="center">
 
-**Live demo:** https://raz1999.github.io/cyber_ed/
+<a href="https://raz1999.github.io/cyber_ed/"><img src="public/social-preview.png" alt="Digital Shield: real or scam? A short Hebrew game that teaches people to spot online scams" width="720"></a>
 
-Cyber_Ed is a gamified, Hebrew-language app that teaches older adults (60+) to recognize and avoid digital scams. Instead of reading warnings, players practice on realistic simulations of the messages and calls that scammers actually use.
+# Digital Shield · מגן דיגיטלי
 
-## Features
+**A short, friendly Hebrew game that teaches older adults to spot scams before they happen.**
 
-- **15 interactive scenarios** based on common Israeli scams: fake parcel-delivery SMS, "Microsoft support" calls, bank-app update messages, National Insurance refunds, lottery wins and more.
-- **Two game engines:**
-  - *Hotspot* — tap the part of the message that gives the scam away.
-  - *Multiple choice* — choose the safest response to a situation.
-- Instant feedback that explains *why* something is suspicious.
-- Progress tracking, level unlocking and a completion certificate.
-- Full Hebrew / RTL interface, designed for large, readable text.
+### [▶ Play now](https://raz1999.github.io/cyber_ed/) &nbsp;·&nbsp; [קראו בעברית](README.he.md)
 
-## Tech stack
+[![Test and deploy](https://github.com/raz1999/cyber_ed/actions/workflows/deploy.yml/badge.svg)](https://github.com/raz1999/cyber_ed/actions/workflows/deploy.yml)
 
-- React Native + Expo (web export), TypeScript
-- NativeWind (Tailwind CSS for React Native)
-- React Navigation
-- Jest + React Native Testing Library
-- GitHub Actions → GitHub Pages deployment
+</div>
 
-## Project structure
+Many people use a smartphone every day without ever being told the unwritten rules that protect them: a bank never needs the code it sent you, a rushed message is a warning in itself, and it is always fine to hang up. This game teaches those rules through practice, in a place where mistakes cost nothing.
 
-| Path | Contents |
-|------|----------|
-| `src/data/levels/levels.json` | All scenarios (content is data-driven, so adding a level needs no code) |
-| `src/features/simulations/` | Simulation screen, engine registry and the Hotspot / Multiple-choice engines |
-| `src/screens/` | App screens (home screen and completion certificate) |
-| `src/components/` | Reusable UI: level cards, progress bar, feedback overlay |
-| `src/hooks/useGameState.ts` | Game progress and unlocking logic |
-| `__tests__/` | Unit and component tests |
-| `docs/superpowers/` | Design specs and implementation plans |
+<div align="center">
+<img src="docs/images/home.png" alt="Home screen with the daily practice and topics" width="24%">
+<img src="docs/images/spot.png" alt="Tap the suspicious part of a message" width="24%">
+<img src="docs/images/feedback.png" alt="Warning signs explained on the message itself" width="24%">
+<img src="docs/images/help.png" alt="What to do if something already happened" width="24%">
+</div>
 
-## Running locally
+## What's inside
+
+- **32 scenarios in 4 topics:** messages and email, phone calls, online shopping, and family and money.
+- **Three kinds of questions:** spot the warning sign, real or scam, and what would you do.
+- **Genuine messages too.** The goal is good judgement, not suspicion of everything.
+- **Daily practice** of five questions, with a streak and ranks. Missed questions come back until they are easy.
+- **Six golden rules**, and a **"something just happened" page** with steps and Israeli hotlines.
+
+## Designed for its audience
+
+| Need | What the game does |
+|---|---|
+| Eyesight | Text starts at 17–20px, with two larger sizes. Text contrast is held to 6:1 by a test. |
+| Colour perception | Every colour is paired with an icon and words. |
+| Precision | Large buttons, at least 56px tall. No dragging or special gestures. |
+| Pace | No timers. Rushing people is what scammers do. |
+| Hearing or reading | Questions can be read aloud on devices with a Hebrew voice. |
+| Assistive technology | Keyboard control, focus management, labelled controls and reduced-motion support. |
+| Privacy | No sign-up, no analytics, no server. Progress stays on the device. |
+
+## Development
+
+Built with Expo, React Native for Web and TypeScript.
 
 ```bash
 npm install
-npm run web     # run in the browser
-npm test        # run tests
+npm run web        # run in the browser
+npm test           # logic, content and contrast tests
+npm run typecheck
+npm run build      # production build in dist/
 ```
+
+| Path | Contents |
+|---|---|
+| `src/data/` | Scenarios (JSON), topics and golden rules |
+| `src/game/` | Rounds, points, ranks and streaks: pure functions |
+| `src/questions/` | One component per question type |
+| `src/screens/`, `src/components/` | Interface |
+| `src/store/` | Saved progress |
+| `docs/` | [Content guide](docs/content-guide.md) · [Roadmap](docs/roadmap.md) · [early design documents](docs/archive) |
+
+Pushes to `main` are tested and then published to GitHub Pages.
+
+## Contributing
+
+Seen a scam worth teaching? [Suggest a scenario](https://github.com/raz1999/cyber_ed/issues/new?template=new-scam.yml), or add one yourself with the [content guide](docs/content-guide.md). No code needed.
+
+> Brand names appear only to illustrate common impersonation scams. This project is not affiliated with any of them, and it does not replace advice from your bank or the police.

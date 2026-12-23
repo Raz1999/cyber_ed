@@ -1,22 +1,18 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Colors } from '../theme';
 
-interface ProgressBarProps {
-  current: number;
-  total: number;
-}
-
-export default function ProgressBar({ current, total }: ProgressBarProps) {
-  const pct = Math.min(Math.max(current / total, 0), 1);
+/** Purely visual: the same information always appears next to it as text. */
+export default function ProgressBar({ ratio, color = Colors.primary }: { ratio: number; color?: string }) {
+  const pct = Math.round(Math.min(Math.max(ratio, 0), 1) * 100);
   return (
-    <View style={styles.track}>
-      <View style={[styles.fill, { width: `${pct * 100}%` as any }]} />
+    <View aria-hidden style={styles.track}>
+      <View style={[styles.fill, { width: `${pct}%`, backgroundColor: color }]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  track: { height: 8, backgroundColor: Colors.cardBorder, borderRadius: 4, marginHorizontal: 16, marginBottom: 4, overflow: 'hidden' },
-  fill: { height: 8, backgroundColor: Colors.secondary, borderRadius: 4 },
+  track: { height: 12, borderRadius: 6, backgroundColor: Colors.line, overflow: 'hidden' },
+  fill: { height: 12, borderRadius: 6 },
 });

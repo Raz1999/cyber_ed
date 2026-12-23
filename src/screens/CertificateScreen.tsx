@@ -1,96 +1,63 @@
-import React from 'react';
-import { View, Text, Pressable, StyleSheet, SafeAreaView, Share, Platform, Dimensions } from 'react-native';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
+import React, { useState } from 'react';
+import { Linking, StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { RootStackParamList } from '../navigation/AppNavigator';
-import { Colors, Typography, Spacing, Radius, TouchTarget } from '../theme';
+import AppText from '../components/AppText';
+import Button from '../components/Button';
+import Icon from '../components/Icon';
+import Screen from '../components/Screen';
+import { ALL_SCENARIOS } from '../data';
+import { useGameStore } from '../store/gameStore';
+import { Colors, Radius, Space } from '../theme';
 
-type CertificateRouteProp = RouteProp<RootStackParamList, 'Certificate'>;
-type CertificateNavProp = StackNavigationProp<RootStackParamList>;
-
-const isMobileWeb = Platform.OS === 'web' && Dimensions.get('window').width < 768;
+const APP_URL = 'https://raz1999.github.io/cyber_ed/';
+const SHARE_TEXT = `סיימתי את המשחק ״מגן דיגיטלי״ ולמדתי לזהות ${ALL_SCENARIOS.length} מצבים של הונאות ברשת. בחינם ובלי הרשמה, שווה לנסות: ${APP_URL}`;
 
 export default function CertificateScreen() {
-  const navigation = useNavigation<CertificateNavProp>();
-  const route = useRoute<CertificateRouteProp>();
-  const { totalPoints } = route.params;
+  const { playerName, certificateDate, points } = useGameStore();
+  const [copied, setCopied] = useState(false);
 
-  const shareText = `🛡️ סיימתי את אימון הגנת הסייבר!\nצברתי ${totalPoints} נקודות.\nאני יודע עכשיו לזהות הונאות ברשת. 💪`;
-
-  const handleShare = async () => {
-    if (Platform.OS !== 'web' || isMobileWeb) {
-      await Share.share({ message: shareText });
-    } else {
-      await Clipboard.setStringAsync(shareText);
-      alert('הטקסט הועתק! תוכל לשתף אותו בוואטסאפ.');
-    }
-  };
+  if (!certificateDate) {
+    return (
+      <Screen back="למסך הראשי" title="התעודה עוד מחכה לכם">
+        <AppText>עונים נכון על כל השאלות בארבעת הנושאים, ומקבלים אותה כאן.</AppText>
+      </Screen>
+    );
+  }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.emoji}>🏆</Text>
-        <Text style={styles.title}>כל הכבוד!</Text>
-        <Text style={styles.subtitle}>סיימת את כל התרגילים בהצלחה</Text>
-        <View style={styles.certificate}>
-          <Text style={styles.certLabel}>תעודת מגן דיגיטלי</Text>
-          <Text style={styles.points}>{totalPoints}</Text>
-          <Text style={styles.pointsLabel}>נקודות סייבר</Text>
-          <Text style={styles.certMessage}>
-            אתה יודע עכשיו לזהות ולהתמודד עם הונאות נפוצות ברשת. שתף את הידע שלך עם המשפחה!
-          </Text>
-        </View>
-        <Pressable style={styles.shareButton} onPress={handleShare}>
-          <Text style={styles.shareButtonText}>
-            {Platform.OS === 'web' && !isMobileWeb ? 'העתק טקסט לשיתוף' : 'שתף בוואטסאפ'}
-          </Text>
-        </Pressable>
-        <Pressable style={styles.homeButton} onPress={() => navigation.navigate('Home')}>
-          <Text style={styles.homeButtonText}>חזור לתפריט הראשי</Text>
-        </Pressable>
+    <Screen back="למסך הראשי">
+      <View style={styles.certificate}>
+        <Icon name="award" size={72} color={Colors.primary} />
+        <AppText heading={1} size="title" center>תעודת מגן דיגיטלי</AppText>
+        {!!playerName && <AppText size="display" bold center>{playerName}</AppText>}
+        <AppText center>
+          {`על לימוד של ${ALL_SCENARIOS.length} מצבים, ועל היכולת לעצור, לבדוק ולהגן על עצמכם ועל הקרובים לכם.`}
+        </AppText>
+        <AppText bold center>{`${points} נקודות`}</AppText>
+        <AppText size="small" color={Colors.muted} center>{certificateDate.split('-').reverse().join('.')}</AppText>
       </View>
-    </SafeAreaView>
+      <AppText center>מכירים מישהו שהמשחק יכול לעזור לו?</AppText>
+      <Button
+        label="לשתף בוואטסאפ"
+        icon="share-2"
+        onPress={() => Linking.openURL(`https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`)}
+      />
+      <Button
+        label={copied ? 'הטקסט הועתק' : 'להעתיק טקסט לשיתוף'}
+        icon={copied ? 'check' : 'copy'}
+        variant="outline"
+        onPress={async () => {
+          await Clipboard.setStringAsync(SHARE_TEXT);
+          setCopied(true);
+        }}
+      />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background },
-  content: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xl, gap: Spacing.md },
-  emoji: { fontSize: 72 },
-  title: { fontFamily: Typography.fontFamilyBold, fontSize: 32, color: Colors.text, textAlign: 'center' },
-  subtitle: { fontFamily: Typography.fontFamily, fontSize: Typography.subtitleSize, color: Colors.locked, textAlign: 'center' },
   certificate: {
-    backgroundColor: Colors.surface,
-    borderRadius: Radius.card,
-    padding: Spacing.xl,
-    alignItems: 'center',
-    width: '100%',
-    borderWidth: 2,
-    borderColor: Colors.secondary,
-    gap: Spacing.sm,
-    elevation: 4,
-    shadowColor: Colors.primary,
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
+    alignItems: 'center', gap: Space.md, padding: Space.xl, backgroundColor: Colors.surface,
+    borderRadius: Radius.lg, borderWidth: 6, borderColor: Colors.gold,
   },
-  certLabel: { fontFamily: Typography.fontFamilyBold, fontSize: Typography.bodySize, color: Colors.locked },
-  points: { fontFamily: Typography.fontFamilyBold, fontSize: 56, color: Colors.points },
-  pointsLabel: { fontFamily: Typography.fontFamily, fontSize: Typography.bodySize, color: Colors.text },
-  certMessage: { fontFamily: Typography.fontFamily, fontSize: Typography.bodySize, color: Colors.text, textAlign: 'center', lineHeight: 26, marginTop: Spacing.sm },
-  shareButton: { backgroundColor: '#25D366', borderRadius: Radius.button, minHeight: TouchTarget.min, paddingHorizontal: Spacing.xl, alignItems: 'center', justifyContent: 'center', width: '100%' },
-  shareButtonText: { fontFamily: Typography.fontFamilyBold, fontSize: Typography.bodySize, color: Colors.surface },
-  homeButton: {
-    backgroundColor: 'transparent',
-    borderRadius: Radius.button,
-    minHeight: TouchTarget.min,
-    paddingHorizontal: Spacing.xl,
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    borderWidth: 2,
-    borderColor: Colors.primary,
-  },
-  homeButtonText: { fontFamily: Typography.fontFamilyBold, fontSize: Typography.bodySize, color: Colors.primary },
 });
