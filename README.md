@@ -4,8 +4,8 @@
 
 # Digital Shield · מגן דיגיטלי
 
-**A detective game that teaches older adults to spot online scams.**<br>
-**משחק בלשים שמלמד מבוגרים לזהות הונאות ברשת.**
+**A detective game that teaches older adults to spot online scams**<br>
+**משחק בלשים שמלמד מבוגרים לזהות הונאות ברשת**
 
 ### [▶ Play · לשחק עכשיו](https://raz1999.github.io/cyber_ed/)
 
