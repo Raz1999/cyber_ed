@@ -10,7 +10,7 @@ import { Scenario } from '../types/scenario';
 /** The text that "read aloud" speaks. */
 export function spokenText(s: Scenario): string {
   switch (s.type) {
-    case 'choice': return [s.task, s.situation, ...s.options.map(o => o.text)].join('. ');
+    case 'choice': return [s.task, s.situation, ...(s.message?.parts.map(p => p.text) ?? []), ...s.options.map(o => o.text)].join('. ');
     case 'sort': return [s.task, ...s.items.map(i => i.text)].join('. ');
     case 'dialog': return [s.intro, s.steps[0].says, ...s.steps[0].options.map(o => o.text)].join('. ');
     default: {

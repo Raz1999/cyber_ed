@@ -2,7 +2,7 @@ export type ChapterId = 'messages' | 'phone' | 'shopping' | 'people';
 
 export type RuleId = 'stop' | 'code' | 'callback' | 'link' | 'pay' | 'ask';
 
-export type Channel = 'sms' | 'whatsapp' | 'email' | 'web' | 'social' | 'call';
+export type Channel = 'sms' | 'whatsapp' | 'email' | 'web' | 'social' | 'sign' | 'call';
 
 export interface MessagePart {
   text: string;
@@ -16,6 +16,8 @@ export interface Message {
   /** Set when the sender itself is a warning sign. */
   senderFlag?: string;
   parts: MessagePart[];
+  /** A frightening pop-up window. */
+  alarm?: boolean;
 }
 
 export type Stage = 1 | 2 | 3;
@@ -59,6 +61,8 @@ export interface ChoiceOption {
 export interface ChoiceScenario extends BaseScenario {
   type: 'choice';
   situation: string;
+  /** What appears on the phone, if anything. */
+  message?: Message;
   task: string;
   options: ChoiceOption[];
 }

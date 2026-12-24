@@ -3,10 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
 import { Fox } from '../components/art';
 import Icon from '../components/Icon';
+import { Bubble } from '../components/MessageView';
 import Mission from '../components/Mission';
 import Pop from '../components/Pop';
 import ProgressBar from '../components/ProgressBar';
 import { CHAPTERS } from '../data';
+import Simulation from '../components/Simulation';
 import { outcomeFor } from '../game/progress';
 import { Colors, Radius, Space } from '../theme';
 import { DialogScenario } from '../types/scenario';
@@ -44,8 +46,7 @@ export default function DialogQuestion({ scenario, isDone, onDone, onStep }: Que
         <Fox size={104} chapter={chapter} defeated={isDone} />
         <View style={styles.fill}>
           <View style={styles.row}>
-            <Icon name={scenario.channel === 'call' ? 'phone-call' : 'message-circle'} size={20} color={Colors.gold} />
-            <AppText bold color={Colors.surface} style={styles.fill}>{scenario.caller}</AppText>
+            <AppText bold color={Colors.surface}>השועל</AppText>
           </View>
           <AppText size="small" color={Colors.onNight}>
             {isDone ? 'לשועל נגמרו התחבולות!' : `תחבולות שנשארו לשועל: ${power}`}
@@ -54,36 +55,45 @@ export default function DialogQuestion({ scenario, isDone, onDone, onStep }: Que
         </View>
       </View>
 
-      {steps.slice(0, step + 1).map((s, i) => (
-        <View key={s.says} ref={i === step ? line : undefined} {...({ tabIndex: -1 } as object)} style={styles.exchange}>
-          <Pop><View style={styles.fox}><AppText>{s.says}</AppText></View></Pop>
-          {i < step ? (
-            <>
-              <View style={styles.you}><AppText color={Colors.surface}>{s.options.find(o => o.isCorrect)!.text}</AppText></View>
-              <View style={styles.row}>
-                <Icon name="eye" size={20} color={Colors.success} />
-                <AppText size="small" color={Colors.success} style={styles.fill}>
-                  {`חשפתם תחבולה: ${s.tactic}. ${s.options.find(o => o.isCorrect)!.feedback}`}
-                </AppText>
-              </View>
-            </>
-          ) : (
-            <>
-              <AppText bold>מה עונים?</AppText>
-              <OptionList
-                options={s.options}
-                maxWrong={Infinity}
-                isDone={false}
-                onWrong={() => {
-                  setMistakes(m => m + 1);
-                  onStep(false);
-                }}
-                onRight={next}
-              />
-            </>
-          )}
-        </View>
-      ))}
+      <Simulation
+        channel={scenario.channel}
+        sender={<AppText bold color={Colors.surface}>{scenario.caller}</AppText>}
+      >
+        {steps.slice(0, step + 1).map((s, i) => {
+          const right = s.options.find(o => o.isCorrect)!;
+          return (
+            <View key={s.says} ref={i === step ? line : undefined} {...({ tabIndex: -1 } as object)} style={styles.exchange}>
+              <Pop><Bubble channel={scenario.channel}><AppText>{s.says}</AppText></Bubble></Pop>
+              {i < step && (
+                <>
+                  <Bubble channel={scenario.channel} mine><AppText>{right.text}</AppText></Bubble>
+                  <View style={styles.exposed}>
+                    <Icon name="search" size={20} />
+                    <AppText size="small" style={styles.fill}>{`חשפתם תחבולה: ${s.tactic}. ${right.feedback}`}</AppText>
+                  </View>
+                </>
+              )}
+            </View>
+          );
+        })}
+      </Simulation>
+
+      {!isDone && step < steps.length && (
+        <>
+          <AppText bold>{scenario.channel === 'call' ? 'מה אומרים לו? בחרו תשובה אחת:' : 'מה כותבים לו? בחרו תשובה אחת:'}</AppText>
+          <OptionList
+            key={step}
+            options={steps[step].options}
+            maxWrong={Infinity}
+            isDone={false}
+            onWrong={() => {
+              setMistakes(m => m + 1);
+              onStep(false);
+            }}
+            onRight={next}
+          />
+        </>
+      )}
     </>
   );
 }
@@ -93,6 +103,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: Space.sm },
   fill: { flex: 1, gap: Space.xs },
   exchange: { gap: Space.md, outlineStyle: 'none' } as any,
-  fox: { alignSelf: 'flex-start', maxWidth: '92%', padding: Space.md, borderRadius: Radius.lg, borderTopStartRadius: 4, backgroundColor: Colors.foxSoft, borderWidth: 2, borderColor: Colors.fox },
-  you: { alignSelf: 'flex-end', maxWidth: '92%', padding: Space.md, borderRadius: Radius.lg, borderTopEndRadius: 4, backgroundColor: Colors.primary },
+  exposed: { flexDirection: 'row', alignItems: 'center', gap: Space.sm, padding: Space.sm, borderRadius: Radius.sm, backgroundColor: Colors.goldSoft },
 });

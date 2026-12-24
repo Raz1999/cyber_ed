@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import AppText from '../components/AppText';
+import MessageView from '../components/MessageView';
 import Mission from '../components/Mission';
 import { Colors, Radius, Space } from '../theme';
 import { ChoiceScenario } from '../types/scenario';
@@ -15,6 +16,8 @@ export default function ChoiceQuestion({ scenario, isDone, onDone, onStep }: Que
     <>
       <Mission icon="compass" title={scenario.task} how="בוחרים תשובה אחת. טעיתם? אפשר לבחור שוב." />
       <View style={styles.situation}><AppText>{scenario.situation}</AppText></View>
+      {scenario.message && <MessageView message={scenario.message} />}
+      <AppText bold>בחרו תשובה אחת:</AppText>
       <OptionList
         options={scenario.options}
         maxWrong={MAX_WRONG}

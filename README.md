@@ -26,6 +26,7 @@ Many people use a smartphone every day without ever being told the unwritten rul
 - **A detective story.** A sly fox roams the neighbourhood in disguise: postman, bank clerk, seller, friend. Every case solved lights up another window in town.
 - **40 cases in 4 topics:** messages and email, phone calls, online shopping, and family and money.
 - **Three stages per topic**, from warm-up to a conversation with the fox himself, with stars to earn.
+- **Realistic screens:** messages, chats, emails, posts and calls look the way they do on a phone, and players tap inside them.
 - **Five kinds of puzzles:** find every warning sign, real or scam, what would you do, sort the cards, and the showdown.
 - **Genuine messages too.** The goal is good judgement, not suspicion of everything.
 - **Daily case** of five mixed puzzles, with a streak and ranks. Missed ones come back until they are easy.
@@ -53,6 +54,7 @@ npm run web        # run in the browser
 npm test           # logic, content and contrast tests
 npm run typecheck
 npm run build      # production build in dist/
+npm run preview    # the same, packed into one file (dist/preview.html) to try anywhere
 ```
 
 | Path | Contents |

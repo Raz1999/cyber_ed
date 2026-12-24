@@ -54,7 +54,7 @@ it.each(ALL_SCENARIOS.map(s => [s.id, s] as const))('%s is complete', (_, s) => 
     return;
   }
   expect(['spot', 'verdict']).toContain(s.type);
-  const channels = ['sms', 'whatsapp', 'email', 'web', 'social', 'call'];
+  const channels = ['sms', 'whatsapp', 'email', 'web', 'social', 'sign', 'call'];
   expect(channels).toContain(s.message.channel);
   expect(s.message.parts.length).toBeGreaterThanOrEqual(2);
   const flags = [s.message.senderFlag, ...s.message.parts.map(p => p.flag)].filter(Boolean);

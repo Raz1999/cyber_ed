@@ -21,6 +21,11 @@ export const Colors = {
   nightSoft: '#17375F',
   fox: '#C2540F',
   foxSoft: '#FFEBDC',
+  link: '#0A48B5',
+  chatHeader: '#0B5A4E',
+  chatPage: '#EFE8DD',
+  chatMine: '#D8F5CF',
+  smsBubble: '#E6EBF1',
   onNight: '#DCE8F6',
 };
 

@@ -25,7 +25,7 @@ A stage holds 3 to 5 scenarios, and stage 3 ends with a `dialog`.
   "rule": "stop",               // stop | code | callback | link | pay | ask
   "context": "…",               // optional: what the player already knows
   "message": {
-    "channel": "sms",           // sms | whatsapp | email | web | social | call
+    "channel": "sms",           // sms | whatsapp | email | web | social | sign | call
     "sender": "+44 7700 900142",
     "senderFlag": "…",          // optional: why the sender is suspicious
     "parts": [
@@ -40,9 +40,11 @@ A stage holds 3 to 5 scenarios, and stage 3 ends with a `dialog`.
 ```
 
 - `spot` has no `explanation`. It needs `hint`, shown after tapping a harmless part.
-- `choice` needs `situation`, `task` and three `options` with `text`, `isCorrect`, `feedback`.
+- `choice` needs `situation` (one line of background; put what was said in an optional `message`), `task` and three `options` with `text`, `isCorrect`, `feedback`.
 - `sort` needs `task`, `yes` and `no` (the two buttons) and six `items` with `text`, `answer`, `why`.
 - `dialog` needs `channel`, `caller`, `intro`, `ending` and `steps`: `says`, `tactic` and three `options`.
+
+Messages are drawn as a phone screen by `src/components/Simulation.tsx`: addresses become links, and a part ending in `.zip` becomes an attachment.
 
 ## Writing rules
 

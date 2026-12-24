@@ -9,7 +9,8 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "build": "expo export --platform web && cp dist/index.html dist/404.html"
+    "build": "expo export --platform web && cp dist/index.html dist/404.html",
+    "preview": "npm run build && node scripts/preview-file.js"
   },
   "dependencies": {
     "@expo-google-fonts/heebo": "^0.4.2",

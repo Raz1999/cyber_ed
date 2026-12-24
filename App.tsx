@@ -29,6 +29,9 @@ const linking: LinkingOptions<RootStackParamList> = {
   },
 };
 
+// Elsewhere (a local file, for example) the address belongs to someone else, so leave it alone.
+const ownsAddress = typeof window !== 'undefined' && !!window.location?.pathname?.startsWith('/cyber_ed');
+
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({ Heebo_400Regular, Heebo_700Bold, ...Feather.font });
 
@@ -43,7 +46,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <NavigationContainer
-        linking={linking}
+        linking={ownsAddress ? linking : undefined}
         documentTitle={{ formatter: options => (options?.title && options.title !== 'מגן דיגיטלי' ? `${options.title} | מגן דיגיטלי` : 'מגן דיגיטלי: תרגול זיהוי הונאות ברשת') }}
       >
         <AppNavigator />

@@ -4,6 +4,7 @@ import AppText from '../components/AppText';
 import Button from '../components/Button';
 import MessageView from '../components/MessageView';
 import Mission from '../components/Mission';
+import Notebook, { flagKeys } from '../components/Notebook';
 import { Space } from '../theme';
 import { VerdictScenario } from '../types/scenario';
 import { QuestionProps } from './types';
@@ -15,16 +16,14 @@ export default function VerdictQuestion({ scenario, isDone, onDone }: QuestionPr
       text: `${scenario.isScam ? 'זו הונאה.' : 'זו הודעה אמיתית.'} ${scenario.explanation}`,
     });
   const { message } = scenario;
-  const flags = [
-    ...(message.senderFlag ? ['sender'] : []),
-    ...message.parts.flatMap((p, i) => (p.flag ? [String(i)] : [])),
-  ];
+  const flags = flagKeys(message);
 
   return (
     <>
-      <Mission icon="help-circle" title="אמיתי או הונאה?" how="קוראים הכול, ואז בוחרים באחד משני הכפתורים." />
+      <Mission icon="help-circle" title="אמיתי או הונאה?" how="קוראים את ההודעה, ואז בוחרים באחד משני הכפתורים שמתחתיה." />
       {scenario.context && <AppText>{scenario.context}</AppText>}
       <MessageView message={message} found={isDone ? flags : []} />
+      {isDone && flags.length > 0 && <Notebook message={message} found={flags} />}
       {!isDone && (
         <View style={styles.row}>
           <Button label="נראה אמיתי" icon="thumbs-up" variant="outline" onPress={() => answer(false)} style={styles.half} />
