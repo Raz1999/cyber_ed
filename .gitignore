@@ -42,3 +42,6 @@ yarn-error.*
 
 # brainstorming session files
 .superpowers/
+
+# personal Claude Code settings
+.claude/**/settings.local.json
