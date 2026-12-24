@@ -21,6 +21,15 @@ it.each([
   ['ink on dangerSoft', C.ink, C.dangerSoft],
   ['muted on page', C.muted, C.page],
   ['muted on primarySoft', C.muted, C.primarySoft],
+  ['white on night', C.surface, C.night],
+  ['onNight on night', C.onNight, C.night],
+  ['gold on night', C.gold, C.night],
+  ['ink on foxSoft', C.ink, C.foxSoft],
+  ['link on surface', C.link, C.surface],
+  ['link on sms bubble', C.link, C.smsBubble],
+  ['muted on sms bubble', C.muted, C.smsBubble],
+  ['muted on my bubble', C.muted, C.chatMine],
+  ['white on chat header', C.surface, C.chatHeader],
   ['white on primary', C.surface, C.primary],
   ['primary on page', C.primary, C.page],
   ['primary on primarySoft', C.primary, C.primarySoft],
@@ -30,5 +39,7 @@ it.each([
 
 it.each([
   ['control on surface', C.control, C.surface],
+  ['fox on night', C.fox, C.night],
+  ['fox on page', C.fox, C.page],
   ['control on page', C.control, C.page],
 ])('borders: %s', (_, fg, bg) => expect(contrast(fg, bg)).toBeGreaterThanOrEqual(3));

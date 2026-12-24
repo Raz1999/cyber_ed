@@ -2,7 +2,7 @@ export type ChapterId = 'messages' | 'phone' | 'shopping' | 'people';
 
 export type RuleId = 'stop' | 'code' | 'callback' | 'link' | 'pay' | 'ask';
 
-export type Channel = 'sms' | 'whatsapp' | 'email' | 'web' | 'social' | 'call';
+export type Channel = 'sms' | 'whatsapp' | 'email' | 'web' | 'social' | 'sign' | 'call';
 
 export interface MessagePart {
   text: string;
@@ -16,10 +16,16 @@ export interface Message {
   /** Set when the sender itself is a warning sign. */
   senderFlag?: string;
   parts: MessagePart[];
+  /** A frightening pop-up window. */
+  alarm?: boolean;
 }
+
+export type Stage = 1 | 2 | 3;
 
 interface BaseScenario {
   id: string;
+  /** 1 warm-up, 2 investigation, 3 showdown */
+  stage: Stage;
   title: string;
   /** The golden rule this scenario teaches. */
   rule: RuleId;
@@ -27,12 +33,12 @@ interface BaseScenario {
   tip: string;
 }
 
-/** Tap the part of the message that gives the scam away. */
+/** Find every warning sign in a message. */
 export interface SpotScenario extends BaseScenario {
   type: 'spot';
-  task: string;
   message: Message;
-  missed: string;
+  /** Shown after tapping a harmless part. */
+  hint: string;
 }
 
 /** Decide whether a message is a scam or genuine. */
@@ -55,16 +61,43 @@ export interface ChoiceOption {
 export interface ChoiceScenario extends BaseScenario {
   type: 'choice';
   situation: string;
+  /** What appears on the phone, if anything. */
+  message?: Message;
   task: string;
   options: ChoiceOption[];
 }
 
-export type Scenario = SpotScenario | VerdictScenario | ChoiceScenario;
+/** Sort short items, one at a time, into two groups. */
+export interface SortScenario extends BaseScenario {
+  type: 'sort';
+  task: string;
+  yes: string;
+  no: string;
+  items: { text: string; answer: boolean; why: string }[];
+}
 
-/** Best result so far. first = right on the first try. */
+/** A conversation with the scammer; each line uses a named manipulation tactic. */
+export interface DialogScenario extends BaseScenario {
+  type: 'dialog';
+  channel: 'call' | 'whatsapp';
+  caller: string;
+  intro: string;
+  steps: { says: string; tactic: string; options: ChoiceOption[] }[];
+  ending: string;
+}
+
+export type Scenario =
+  | SpotScenario
+  | VerdictScenario
+  | ChoiceScenario
+  | SortScenario
+  | DialogScenario;
+
+/** Best result so far. first = no mistakes, second = a few, missed = needs practice. */
 export type Outcome = 'first' | 'second' | 'missed';
 
-export interface Answer {
-  isCorrect: boolean;
-  feedback: string;
+export interface Result {
+  outcome: Outcome;
+  /** Explanation shown at the end of the question. */
+  text: string;
 }

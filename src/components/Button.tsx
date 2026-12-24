@@ -32,13 +32,13 @@ const styles = StyleSheet.create({
   base: {
     minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: Space.sm, paddingHorizontal: Space.md, paddingVertical: Space.sm,
-    borderRadius: Radius.md, borderWidth: 2, borderColor: 'transparent',
+    borderRadius: Radius.md, borderWidth: 2, borderBottomWidth: 5, borderColor: 'transparent',
   },
   label: { flexShrink: 1 },
-  primary: { backgroundColor: Colors.primary },
-  gold: { backgroundColor: Colors.gold },
+  primary: { backgroundColor: Colors.primary, borderBottomColor: Colors.night },
+  gold: { backgroundColor: Colors.gold, borderBottomColor: '#B98200' },
   outline: { backgroundColor: Colors.surface, borderColor: Colors.primary },
   quiet: { backgroundColor: 'transparent' },
   selected: { backgroundColor: Colors.primarySoft, borderWidth: 3, borderColor: Colors.primary },
-  pressed: { opacity: 0.8 },
+  pressed: { transform: [{ translateY: 3 }], opacity: 0.9 },
 });
