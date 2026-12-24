@@ -16,17 +16,19 @@ Many people use a smartphone every day without ever being told the unwritten rul
 
 <div align="center">
 <img src="docs/images/home.png" alt="Home screen with the daily practice and topics" width="24%">
-<img src="docs/images/spot.png" alt="Tap the suspicious part of a message" width="24%">
-<img src="docs/images/feedback.png" alt="Warning signs explained on the message itself" width="24%">
-<img src="docs/images/help.png" alt="What to do if something already happened" width="24%">
+<img src="docs/images/spot.png" alt="Find every warning sign in a message" width="24%">
+<img src="docs/images/dialog.png" alt="A conversation with the fox, disguised as a bank clerk" width="24%">
+<img src="docs/images/summary.png" alt="Stars, and more lights in the neighbourhood" width="24%">
 </div>
 
 ## What's inside
 
-- **32 scenarios in 4 topics:** messages and email, phone calls, online shopping, and family and money.
-- **Three kinds of questions:** spot the warning sign, real or scam, and what would you do.
+- **A detective story.** A sly fox roams the neighbourhood in disguise: postman, bank clerk, seller, friend. Every case solved lights up another window in town.
+- **40 cases in 4 topics:** messages and email, phone calls, online shopping, and family and money.
+- **Three stages per topic**, from warm-up to a conversation with the fox himself, with stars to earn.
+- **Five kinds of puzzles:** find every warning sign, real or scam, what would you do, sort the cards, and the showdown.
 - **Genuine messages too.** The goal is good judgement, not suspicion of everything.
-- **Daily practice** of five questions, with a streak and ranks. Missed questions come back until they are easy.
+- **Daily case** of five mixed puzzles, with a streak and ranks. Missed ones come back until they are easy.
 - **Six golden rules**, and a **"something just happened" page** with steps and Israeli hotlines.
 
 ## Designed for its audience

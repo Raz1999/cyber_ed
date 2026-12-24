@@ -1,6 +1,5 @@
-import { ALL_SCENARIOS, CHAPTERS } from '../src/data';
-import { chapterRound, dailyRound, ROUND_SIZE } from '../src/game/rounds';
-import { Outcome } from '../src/types/scenario';
+import { ALL_SCENARIOS } from '../src/data';
+import { dailyRound, ROUND_SIZE } from '../src/game/rounds';
 
 const days = Array.from({ length: 200 }, (_, i) => `day-${i}`);
 
@@ -22,20 +21,5 @@ describe('dailyRound', () => {
       const ids = dailyRound(ALL_SCENARIOS, ['romance', 'scenario-2'], day).map(s => s.id);
       expect(ids).toEqual(expect.arrayContaining(['romance', 'scenario-2']));
     }
-  });
-});
-
-describe('chapterRound', () => {
-  const { scenarios } = CHAPTERS[0];
-  it('starts with new scenarios in order', () => {
-    expect(chapterRound(scenarios, {})).toEqual(scenarios.slice(0, 5));
-  });
-  it('then fills up with the ones that went badly', () => {
-    const results: Record<string, Outcome> = {};
-    scenarios.slice(0, 5).forEach(s => (results[s.id] = 'first'));
-    results[scenarios[3].id] = 'missed';
-    const round = chapterRound(scenarios, results);
-    expect(round.slice(0, 3)).toEqual(scenarios.slice(5));
-    expect(round[3]).toBe(scenarios[3]);
   });
 });

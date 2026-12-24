@@ -9,11 +9,17 @@ import { useGameStore } from '../store/gameStore';
 import { Colors, Radius, Space } from '../theme';
 
 export default function SettingsScreen() {
-  const { playerName, setPlayerName, resetProgress } = useGameStore();
+  const { playerName, setPlayerName, resetProgress, sound, setSound } = useGameStore();
   const [reset, setReset] = useState<'idle' | 'asking' | 'done'>('idle');
   return (
     <Screen back="למסך הראשי" title="הגדרות">
       <TextSizePicker />
+      <Button
+        label={sound ? 'הצלילים פועלים. לכבות?' : 'הצלילים כבויים. להפעיל?'}
+        icon={sound ? 'volume-2' : 'volume-x'}
+        variant="outline"
+        onPress={() => setSound(!sound)}
+      />
       <NameField value={playerName} onChange={setPlayerName} />
       <View style={styles.reset}>
         {reset === 'idle' && <Button label="להתחיל את המשחק מההתחלה" variant="outline" onPress={() => setReset('asking')} />}

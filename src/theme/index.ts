@@ -17,6 +17,11 @@ export const Colors = {
   dangerSoft: '#FCE8E3',
   gold: '#FFC83D',
   goldSoft: '#FFF2CC',
+  night: '#0B2342',
+  nightSoft: '#17375F',
+  fox: '#C2540F',
+  foxSoft: '#FFEBDC',
+  onNight: '#DCE8F6',
 };
 
 export const Fonts = { regular: 'Heebo_400Regular', bold: 'Heebo_700Bold' };

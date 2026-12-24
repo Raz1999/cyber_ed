@@ -20,8 +20,10 @@ interface GameState extends Progress {
   playerName: string;
   textScale: TextScale;
   hasStarted: boolean;
+  sound: boolean;
   start: (name: string) => void;
   setPlayerName: (name: string) => void;
+  setSound: (on: boolean) => void;
   setTextScale: (scale: TextScale) => void;
   recordAnswer: (scenarioId: string, outcome: Outcome) => void;
   completeDaily: (today: string) => void;
@@ -59,9 +61,11 @@ export const useGameStore = create<GameState>()(
       playerName: '',
       textScale: 1,
       hasStarted: false,
+      sound: true,
 
       start: name => set({ hasStarted: true, playerName: name.trim() }),
       setPlayerName: name => set({ playerName: name }),
+      setSound: sound => set({ sound }),
       setTextScale: textScale => set({ textScale }),
 
       recordAnswer: (id, outcome) =>

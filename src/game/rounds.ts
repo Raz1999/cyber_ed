@@ -1,4 +1,4 @@
-import { Outcome, Scenario } from '../types/scenario';
+import { Scenario } from '../types/scenario';
 
 export const ROUND_SIZE = 5;
 
@@ -24,20 +24,6 @@ export function shuffle<T>(items: T[], random: () => number = Math.random): T[] 
 }
 
 const isGenuine = (s: Scenario) => s.type === 'verdict' && !s.isScam;
-
-/** New scenarios first (in their written order), then the ones that went less well. */
-export function chapterRound(
-  scenarios: Scenario[],
-  results: Record<string, Outcome>,
-  random: () => number = Math.random
-): Scenario[] {
-  const unseen = scenarios.filter(s => !results[s.id]);
-  const rank: Record<Outcome, number> = { missed: 0, second: 1, first: 2 };
-  const seen = shuffle(scenarios.filter(s => results[s.id]), random).sort(
-    (a, b) => rank[results[a.id]] - rank[results[b.id]]
-  );
-  return [...unseen, ...seen].slice(0, ROUND_SIZE);
-}
 
 /**
  * A mixed round that is fixed for the day. Up to two scenarios that were missed

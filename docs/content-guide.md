@@ -5,15 +5,21 @@ Run `npm test` afterwards: `__tests__/content.test.ts` checks every scenario.
 
 ## Question types
 
-| `type` | The player | Attempts |
+| `type` | The player | Mistakes |
 |---|---|---|
-| `spot` | taps the part of a message that gives the scam away | 2 |
-| `verdict` | decides: genuine or scam | 1 |
-| `choice` | picks the safest of three reactions | 2 |
+| `spot` | finds **every** warning sign in a message (2 to 4) | ends after 3 |
+| `verdict` | decides: genuine or scam | none |
+| `choice` | picks the safest of three reactions | ends after 2 |
+| `sort` | sorts six cards, one by one, into two groups | up to 2 still count as solved |
+| `dialog` | talks with the fox; every good reply exposes a tactic | up to 2 still count as solved |
+
+Each chapter has three stages, set by `stage`: 1 warm-up, 2 investigation, 3 showdown.
+A stage holds 3 to 5 scenarios, and stage 3 ends with a `dialog`.
 
 ```jsonc
 {
   "id": "toll-debt",            // unique; never change it, saved progress depends on it
+  "stage": 2,                   // 1 | 2 | 3
   "type": "verdict",
   "title": "חוב על כביש אגרה",   // neutral: it must not give the answer away
   "rule": "stop",               // stop | code | callback | link | pay | ask
@@ -33,8 +39,10 @@ Run `npm test` afterwards: `__tests__/content.test.ts` checks every scenario.
 }
 ```
 
-- `spot` also needs `task`, and `missed` (a hint shown after tapping a harmless part).
+- `spot` has no `explanation`. It needs `hint`, shown after tapping a harmless part.
 - `choice` needs `situation`, `task` and three `options` with `text`, `isCorrect`, `feedback`.
+- `sort` needs `task`, `yes` and `no` (the two buttons) and six `items` with `text`, `answer`, `why`.
+- `dialog` needs `channel`, `caller`, `intro`, `ending` and `steps`: `says`, `tactic` and three `options`.
 
 ## Writing rules
 

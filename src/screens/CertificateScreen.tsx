@@ -3,7 +3,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import AppText from '../components/AppText';
 import Button from '../components/Button';
-import Icon from '../components/Icon';
+import { Owl } from '../components/art';
 import Screen from '../components/Screen';
 import { ALL_SCENARIOS } from '../data';
 import { useGameStore } from '../store/gameStore';
@@ -19,7 +19,7 @@ export default function CertificateScreen() {
   if (!certificateDate) {
     return (
       <Screen back="למסך הראשי" title="התעודה עוד מחכה לכם">
-        <AppText>עונים נכון על כל השאלות בארבעת הנושאים, ומקבלים אותה כאן.</AppText>
+        <AppText>פותרים את כל התיקים בארבעת הנושאים, ומקבלים אותה כאן.</AppText>
       </Screen>
     );
   }
@@ -27,7 +27,7 @@ export default function CertificateScreen() {
   return (
     <Screen back="למסך הראשי">
       <View style={styles.certificate}>
-        <Icon name="award" size={72} color={Colors.primary} />
+        <Owl size={120} mood="happy" />
         <AppText heading={1} size="title" center>תעודת מגן דיגיטלי</AppText>
         {!!playerName && <AppText size="display" bold center>{playerName}</AppText>}
         <AppText center>

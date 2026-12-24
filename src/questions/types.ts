@@ -1,10 +1,11 @@
-import { Answer, Scenario } from '../types/scenario';
+import { Result, Scenario } from '../types/scenario';
 
 export interface QuestionProps<S extends Scenario = Scenario> {
   scenario: S;
-  /** The question was answered for good: show the full solution. */
+  /** The question is over: show the full solution and take no more input. */
   isDone: boolean;
-  /** Feedback is on screen, so input is paused. */
-  isLocked: boolean;
-  onAnswer: (answer: Answer) => void;
+  /** Called once, when the question is over. */
+  onDone: (result: Result) => void;
+  /** Called for every right or wrong step on the way. */
+  onStep: (isCorrect: boolean) => void;
 }
