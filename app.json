@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Cyber_Ed",
+    "name": "מגן דיגיטלי",
     "slug": "Cyber_Ed",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FAF9F6"
+      "backgroundColor": "#F1F6FB"
     },
     "ios": {
       "supportsTablet": true
@@ -18,20 +18,21 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0A4A8F"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png",
+      "name": "מגן דיגיטלי: תרגול זיהוי הונאות ברשת",
+      "shortName": "מגן דיגיטלי",
       "lang": "he",
-      "dir": "rtl",
-      "backgroundColor": "#FAF9F6",
       "bundler": "metro"
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      "expo-asset"
     ],
     "experiments": {
       "baseUrl": "/cyber_ed"

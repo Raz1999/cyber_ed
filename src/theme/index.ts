@@ -1,45 +1,34 @@
-// src/theme/index.ts
-
+/**
+ * Every text/background pair used in the app is checked for contrast in
+ * __tests__/contrast.test.ts. Add new pairs there when adding colours.
+ */
 export const Colors = {
-  primary: '#6A1B9A',       // Royal Purple — brand, buttons, active borders
-  secondary: '#00897B',     // Teal — progress, completed states, success
-  headerBg: '#3A0066',      // Dark Purple — top bars on all screens
-  background: '#F5F0FF',    // Lavender — page background
+  page: '#F1F6FB',
   surface: '#FFFFFF',
-  text: '#3A0066',          // Dark Purple — primary text
-  accent: '#F57C00',        // Orange — incorrect feedback (unchanged)
-  success: '#00897B',       // Teal — correct answers, completed levels
-  points: '#FFB300',        // Gold — points badge
-  cardBorder: '#E8E0F0',    // Light purple border
-  locked: '#9E9E9E',
-  disabled: '#BDBDBD',
+  ink: '#14263D',
+  muted: '#3F5268',
+  line: '#C4D3E2',
+  control: '#5F7890', // borders of interactive elements, 3:1 or better
+  primary: '#0A4A8F',
+  primarySoft: '#DCEAF8',
+  success: '#14603A',
+  successSoft: '#DFF3E6',
+  danger: '#9C2617',
+  dangerSoft: '#FCE8E3',
+  gold: '#FFC83D',
+  goldSoft: '#FFF2CC',
 };
 
-export const Typography = {
-  fontFamily: 'Heebo_400Regular',
-  fontFamilyBold: 'Heebo_700Bold',
-  bodySize: 18,
-  titleSize: 24,
-  subtitleSize: 20,
-  captionSize: 14,
-};
+export const Fonts = { regular: 'Heebo_400Regular', bold: 'Heebo_700Bold' };
 
-export const Spacing = {
-  xs: 4,
-  sm: 8,
-  md: 16,
-  lg: 24,
-  xl: 32,
-  xxl: 48,
-};
+/** Sizes at normal text scale. Nothing in the app is smaller than 17. */
+export const FontSizes = { small: 17, body: 20, lead: 23, title: 28, display: 36 };
 
-export const Radius = {
-  card: 20,
-  button: 16,
-  badge: 12,
-  sm: 8,
-};
+export const Space = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
-export const TouchTarget = {
-  min: 48,   // dp — WCAG / accessibility minimum
-};
+export const Radius = { sm: 10, md: 14, lg: 20 };
+
+/** Larger than the 44–48px minimum: easier for shaky or less precise hands. */
+export const TOUCH = 56;
+
+export const MAX_WIDTH = 680;

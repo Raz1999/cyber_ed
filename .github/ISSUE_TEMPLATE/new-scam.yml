@@ -1,0 +1,23 @@
+name: הצעה לתרחיש חדש
+description: נתקלתם בהונאה שכדאי ללמד עליה? ספרו לנו.
+title: "תרחיש: "
+body:
+  - type: markdown
+    attributes:
+      value: "**חשוב:** הדף הזה ציבורי. מחקו שמות, מספרי טלפון ופרטים אישיים לפני ששולחים."
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: נושא
+      options: [הודעות ומיילים, שיחות טלפון, קניות ברשת, "משפחה, חברים וכסף", בינה מלאכותית, אחר]
+    validations: { required: true }
+  - type: textarea
+    id: story
+    attributes:
+      label: מה קרה?
+      description: נוסח ההודעה או מהלך השיחה, במילים שלכם.
+    validations: { required: true }
+  - type: textarea
+    id: signs
+    attributes:
+      label: מה היה הסימן המחשיד?
